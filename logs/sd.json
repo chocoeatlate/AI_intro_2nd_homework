@@ -1,0 +1,77 @@
+[
+  {
+    "time_ms": [
+      440.65477210097015,
+      440.828941995278,
+      438.71411494910717
+    ],
+    "median_ms": 440.65477210097015,
+    "peak_allocated_mib": 3077.85498046875,
+    "device": "NVIDIA GeForce RTX 4090",
+    "torch": "2.5.1+cu121",
+    "style": "monet",
+    "prompt": "side view of a black-and-cream striped butterfly with upright wings perched on red spider lilies, butterfly on the left, curling petals and long stamens on the right, soft blurred background, an impressionist oil painting in the style of Claude Monet, broken brushstrokes, soft light and subtle color transitions",
+    "precision": "FP16",
+    "scheduler": "DDIM",
+    "actual_steps": 16,
+    "params": {
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "steps": 30,
+      "strength": 0.55,
+      "guidance": 7.5,
+      "eta": 0,
+      "seed": 42
+    },
+    "output": "sd_monet.png"
+  },
+  {
+    "time_ms": [
+      440.8954391255975,
+      441.37600692920387,
+      439.18353714980185
+    ],
+    "median_ms": 440.8954391255975,
+    "peak_allocated_mib": 3077.85498046875,
+    "device": "NVIDIA GeForce RTX 4090",
+    "torch": "2.5.1+cu121",
+    "style": "vangogh",
+    "prompt": "side view of a black-and-cream striped butterfly with upright wings perched on red spider lilies, butterfly on the left, curling petals and long stamens on the right, soft blurred background, an oil painting in the style of Vincent van Gogh, bold directional brushstrokes, textured paint and contrasting colors",
+    "precision": "FP16",
+    "scheduler": "DDIM",
+    "actual_steps": 16,
+    "params": {
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "steps": 30,
+      "strength": 0.55,
+      "guidance": 7.5,
+      "eta": 0,
+      "seed": 42
+    },
+    "output": "sd_vangogh.png"
+  },
+  {
+    "time_ms": [
+      441.02354208007455,
+      440.6377822160721,
+      442.5706819165498
+    ],
+    "median_ms": 441.02354208007455,
+    "peak_allocated_mib": 3077.85498046875,
+    "device": "NVIDIA GeForce RTX 4090",
+    "torch": "2.5.1+cu121",
+    "style": "ukiyoe",
+    "prompt": "side view of a black-and-cream striped butterfly with upright wings perched on red spider lilies, butterfly on the left, curling petals and long stamens on the right, soft blurred background, a Japanese ukiyo-e woodblock print, flat areas of color, clear ink outlines and layered shapes",
+    "precision": "FP16",
+    "scheduler": "DDIM",
+    "actual_steps": 16,
+    "params": {
+      "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+      "steps": 30,
+      "strength": 0.55,
+      "guidance": 7.5,
+      "eta": 0,
+      "seed": 42
+    },
+    "output": "sd_ukiyoe.png"
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "input": "inputs/original/picture.jpg",
+  "sha256": "409d1d2420bde9743e54dbede2228695f03430070924a38d38f08da1043bf637",
+  "long_edge": 512,
+  "regions": {
+    "wing": [
+      90,
+      40,
+      208,
+      207
+    ],
+    "flowers": [
+      338,
+      165,
+      480,
+      292
+    ]
+  },
+  "subject": "side view of a black-and-cream striped butterfly with upright wings perched on red spider lilies, butterfly on the left, curling petals and long stamens on the right, soft blurred background",
+  "styles": [
+    {
+      "id": "monet",
+      "prompt": "an impressionist oil painting in the style of Claude Monet, broken brushstrokes, soft light and subtle color transitions"
+    },
+    {
+      "id": "vangogh",
+      "prompt": "an oil painting in the style of Vincent van Gogh, bold directional brushstrokes, textured paint and contrasting colors"
+    },
+    {
+      "id": "ukiyoe",
+      "prompt": "a Japanese ukiyo-e woodblock print, flat areas of color, clear ink outlines and layered shapes"
+    }
+  ],
+  "diffusion": {
+    "revision": "451f4fe16113bff5a5d2269ed5ad43b0592e9a14",
+    "steps": 30,
+    "strength": 0.55,
+    "guidance": 7.5,
+    "eta": 0,
+    "seed": 42
+  },
+  "repeats": 3
+}
