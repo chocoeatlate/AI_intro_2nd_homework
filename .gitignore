@@ -1,15 +1,10 @@
-/models/
+/models/**/*.part
 /env/
 /.venv/
 /runtime/
 /inputs/prepared/
-/figures/
+/figures/reference.jpg
 /logs/*
-!/logs/gan.json
-!/logs/sd.json
-!/logs/outputs_sha256.txt
-!/logs/runtime.txt
-!/logs/cyclegan_commit.txt
 /plan.md
 /report/
 /picture.jpg
