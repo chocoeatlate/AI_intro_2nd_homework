@@ -11,7 +11,7 @@
 !/logs/runtime.txt
 !/logs/cyclegan_commit.txt
 /plan.md
-/report/.build/
+/report/
 /picture.jpg
 /*.pptx
 *.aux

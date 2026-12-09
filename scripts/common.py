@@ -47,7 +47,9 @@ def benchmark(infer, repeats):
 
     infer()
     timings, peaks = [], []
+    result = None
     for _ in range(repeats):
+        result = None
         torch.cuda.synchronize()
         torch.cuda.reset_peak_memory_stats()
         start = time.perf_counter()

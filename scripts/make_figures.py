@@ -1,6 +1,8 @@
+import shutil
+
 from PIL import Image
 
-from common import FIGURES, OUTPUTS, PREPARED, read_config, save_png
+from common import FIGURES, OUTPUTS, ROOT, read_config, read_prepared, save_png
 
 
 def montage(images, columns, gap=8):
@@ -13,24 +15,36 @@ def montage(images, columns, gap=8):
     return canvas
 
 
+def for_print(image, width):
+    height = round(image.height * width / image.width)
+    return image.resize((width, height), Image.Resampling.LANCZOS)
+
+
 def main():
     config = read_config()
-    reference = Image.open(PREPARED / "reference.png").convert("RGB")
+    prepared, image_box = read_prepared()
+    reference = prepared.crop(image_box)
+    FIGURES.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / config["input"], FIGURES / "reference.jpg")
     styles = [style["id"] for style in config["styles"]]
-    results = {}
+    overview = []
+    crops = {
+        (style, region): [for_print(reference.crop(tuple(box)), 380)]
+        for style in styles for region, box in config["regions"].items()
+    }
     for method in ("gan", "sd"):
         for style in styles:
-            image = Image.open(OUTPUTS / f"{method}_{style}.png").convert("RGB")
+            with Image.open(OUTPUTS / f"{method}_{style}.png") as source:
+                image = source.convert("RGB")
             if image.size != reference.size or all(high == low for low, high in image.getextrema()):
                 raise ValueError(f"Invalid image for {method} / {style}")
-            results[method, style] = image
+            overview.append(for_print(image, 660))
+            for region, box in config["regions"].items():
+                crops[style, region].append(for_print(image.crop(tuple(box)), 380))
 
-    save_png(montage(list(results.values()), 3), FIGURES / "overview.png")
-    for style in styles:
-        condition = (reference, results["gan", style], results["sd", style])
-        for region, box in config["regions"].items():
-            crops = [image.crop(tuple(box)) for image in condition]
-            save_png(montage(crops, 3), FIGURES / f"{style}_{region}.png")
+    save_png(montage(overview, 3), FIGURES / "overview.png")
+    for (style, region), images in crops.items():
+        save_png(montage(images, 3), FIGURES / f"{style}_{region}.png")
 
 
 if __name__ == "__main__":

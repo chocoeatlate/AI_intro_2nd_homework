@@ -1,22 +1,20 @@
 {
   "input": "inputs/original/picture.jpg",
   "sha256": "409d1d2420bde9743e54dbede2228695f03430070924a38d38f08da1043bf637",
-  "long_edge": 512,
   "regions": {
     "wing": [
-      90,
-      40,
-      208,
-      207
+      823,
+      366,
+      1902,
+      1893
     ],
     "flowers": [
-      338,
-      165,
-      480,
-      292
+      3091,
+      1509,
+      4390,
+      2670
     ]
   },
-  "subject": "side view of a black-and-cream striped butterfly with upright wings perched on red spider lilies, butterfly on the left, curling petals and long stamens on the right, soft blurred background",
   "styles": [
     {
       "id": "monet",
@@ -37,7 +35,10 @@
     "strength": 0.55,
     "guidance": 7.5,
     "eta": 0,
-    "seed": 42
+    "seed": 42,
+    "tile_size": 512,
+    "overlap": 128,
+    "tile_batch": 3
   },
   "repeats": 3
 }
